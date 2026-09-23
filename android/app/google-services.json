@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "287157809879",
+    "project_id": "sudarad-6cc9f",
+    "storage_bucket": "sudarad-6cc9f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287157809879:android:7879bad1ecff4aa1adb692",
+        "android_client_info": {
+          "package_name": "io.sudacare.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287157809879:android:d784b62bbbe44cd4adb692",
+        "android_client_info": {
+          "package_name": "io.sudacare.technician"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287157809879:android:8758480959333cc2adb692",
+        "android_client_info": {
+          "package_name": "io.sudarad.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287157809879:android:5b603ad89ba90b4fadb692",
+        "android_client_info": {
+          "package_name": "io.sudarad.patient"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
