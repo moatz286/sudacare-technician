@@ -20,17 +20,14 @@ EN_ROUTE, cancel.
 ## Known follow-ups (not yet done)
 
 - **No Firebase app registered yet** for `io.sudacare.technician` — no
-  `google-services.json` / `GoogleService-Info.plist` exist in this repo.
-  `PushNotificationService.initFirebase()` fails gracefully until one is
-  registered (run `flutterfire configure` or add the files manually via the
-  Firebase console), so the rest of the app works without push in the
-  meantime; job-offer push notifications just won't arrive.
-- **No app icon / launcher branding configured** — this repo has no
-  SudaCare-technician-specific icon assets. Add them and wire up
-  `flutter_launcher_icons`/`flutter_native_splash` the way `sudacare-app`
-  does once real assets exist.
-- **No GitHub remote yet** — this repo is `git init`-only, not pushed
-  anywhere. Create the remote and push when ready.
+  `google-services.json` / `GoogleService-Info.plist` exist in this repo,
+  and this environment has no `firebase`/`flutterfire` CLI or an
+  authenticated Firebase login, so it can't be done from here. Needs a
+  human with Firebase console access to either run `flutterfire configure`
+  or register the app manually and drop the config files in.
+  `PushNotificationService.initFirebase()` fails gracefully until then, so
+  the rest of the app works without push in the meantime; job-offer push
+  notifications just won't arrive.
 - **Not yet run on a real device** — verified via `flutter analyze` +
   `flutter test`, not an on-device end-to-end pass.
 
