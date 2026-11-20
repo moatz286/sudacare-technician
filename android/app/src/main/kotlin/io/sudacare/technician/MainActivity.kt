@@ -1,4 +1,4 @@
-package io.sudacare.sudacare_technician
+package io.sudacare.technician
 
 import io.flutter.embedding.android.FlutterActivity
 
