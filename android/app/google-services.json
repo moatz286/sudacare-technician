@@ -1,83 +1,123 @@
 {
   "project_info": {
-    "project_number": "287157809879",
-    "project_id": "sudarad-6cc9f",
-    "storage_bucket": "sudarad-6cc9f.firebasestorage.app"
+    "project_number": "157257014255",
+    "project_id": "sudarad",
+    "storage_bucket": "sudarad.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:287157809879:android:7879bad1ecff4aa1adb692",
+        "mobilesdk_app_id": "1:157257014255:android:687da5f529283614f5b41a",
         "android_client_info": {
           "package_name": "io.sudacare.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+          "current_key": "AIzaSyBqeuFXgRg1KImgJvENaJvHnhtlf5Ph2sc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:287157809879:android:d784b62bbbe44cd4adb692",
+        "mobilesdk_app_id": "1:157257014255:android:ff0879d148944883f5b41a",
         "android_client_info": {
           "package_name": "io.sudacare.technician"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+          "current_key": "AIzaSyBqeuFXgRg1KImgJvENaJvHnhtlf5Ph2sc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:287157809879:android:8758480959333cc2adb692",
+        "mobilesdk_app_id": "1:157257014255:android:1159256f97a7ba38f5b41a",
         "android_client_info": {
           "package_name": "io.sudarad.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+          "current_key": "AIzaSyBqeuFXgRg1KImgJvENaJvHnhtlf5Ph2sc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:287157809879:android:5b603ad89ba90b4fadb692",
+        "mobilesdk_app_id": "1:157257014255:android:1f65adbbf451c8ecf5b41a",
         "android_client_info": {
           "package_name": "io.sudarad.patient"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNme_QT7s59Jl_xiXrvXLLu9f4gMtjX-k"
+          "current_key": "AIzaSyBqeuFXgRg1KImgJvENaJvHnhtlf5Ph2sc"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "157257014255-69mm3ev78asa71fq29dpukpaapm6mr8b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
