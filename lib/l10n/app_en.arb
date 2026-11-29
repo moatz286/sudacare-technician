@@ -76,5 +76,13 @@
   "loading": "Loading...",
   "genericError": "Something went wrong",
   "cancel": "Cancel",
-  "ok": "OK"
+  "ok": "OK",
+  "visitStatusCancelled": "Cancelled",
+  "visitHistoryTitle": "Visit history",
+  "noPastVisits": "No past visits yet",
+  "openInMaps": "Open in Maps",
+  "couldNotOpenMaps": "Couldn't open Maps",
+  "languageLabel": "Language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
 }

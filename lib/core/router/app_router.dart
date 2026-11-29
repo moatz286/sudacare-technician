@@ -10,6 +10,7 @@ import '../../features/auth/otp_verify_screen.dart';
 import '../../features/documents/documents_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/visits/visit_detail_screen.dart';
+import '../../features/visits/visit_history_screen.dart';
 import '../../features/profile/profile_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -54,6 +55,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/visits/:id',
         builder: (context, state) => VisitDetailScreen(requestId: state.pathParameters['id']!),
       ),
+      GoRoute(path: '/history', builder: (context, state) => const VisitHistoryScreen()),
       GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
     ],
   );

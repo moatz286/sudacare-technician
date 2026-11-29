@@ -53,6 +53,8 @@ class HomeVisitRequest {
     required this.createdAt,
   });
 
+  bool get isPast => ['COMPLETED', 'CANCELLED'].contains(status);
+
   bool get isActive => ['MATCHED', 'EN_ROUTE', 'IN_PROGRESS'].contains(status);
 
   factory HomeVisitRequest.fromJson(Map<String, dynamic> json) => HomeVisitRequest(

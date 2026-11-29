@@ -218,4 +218,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ok => 'حسنًا';
+
+  @override
+  String get visitStatusCancelled => 'ملغاة';
+
+  @override
+  String get visitHistoryTitle => 'سجل الزيارات';
+
+  @override
+  String get noPastVisits => 'لا توجد زيارات سابقة';
+
+  @override
+  String get openInMaps => 'فتح في الخرائط';
+
+  @override
+  String get couldNotOpenMaps => 'تعذّر فتح الخرائط';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
 }

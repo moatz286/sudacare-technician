@@ -20,6 +20,10 @@ class StorageService {
   Future<String?> getAccessToken() => _secureStorage.read(key: _kAccessToken);
   Future<String?> getTechnicianId() => _secureStorage.read(key: _kTechnicianId);
 
+  static const _kLocale = 'locale';
+  Future<String?> getLocaleCode() => _secureStorage.read(key: _kLocale);
+  Future<void> saveLocaleCode(String code) => _secureStorage.write(key: _kLocale, value: code);
+
   Future<void> clearSession() async {
     await _secureStorage.delete(key: _kAccessToken);
     await _secureStorage.delete(key: _kTechnicianId);

@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -119,6 +120,17 @@ class _VisitDetailScreenState extends State<VisitDetailScreen> {
     }
   }
 
+  Future<void> _openInMaps(HomeVisitRequest r) async {
+    final uri = Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}');
+    var ok = false;
+    try {
+      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.couldNotOpenMaps)));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -156,7 +168,10 @@ class _VisitDetailScreenState extends State<VisitDetailScreen> {
                         Card(
                           child: ListTile(
                             leading: const Icon(Icons.location_on_outlined),
+                            subtitle: Text(l10n.openInMaps),
                             title: Text(request.address!),
+                            trailing: const Icon(Icons.directions_outlined),
+                            onTap: () => _openInMaps(request),
                           ),
                         ),
                       ],
@@ -193,6 +208,7 @@ class _VisitDetailScreenState extends State<VisitDetailScreen> {
         'EN_ROUTE' => l10n.visitStatusEnRoute,
         'IN_PROGRESS' => l10n.visitStatusInProgress,
         'COMPLETED' => l10n.visitStatusCompleted,
+        'CANCELLED' => l10n.visitStatusCancelled,
         _ => status,
       };
 }

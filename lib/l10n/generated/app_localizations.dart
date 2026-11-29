@@ -505,6 +505,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حسنًا'**
   String get ok;
+
+  /// No description provided for @visitStatusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get visitStatusCancelled;
+
+  /// No description provided for @visitHistoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الزيارات'**
+  String get visitHistoryTitle;
+
+  /// No description provided for @noPastVisits.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد زيارات سابقة'**
+  String get noPastVisits;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح في الخرائط'**
+  String get openInMaps;
+
+  /// No description provided for @couldNotOpenMaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح الخرائط'**
+  String get couldNotOpenMaps;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get languageLabel;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 }
 
 class _AppLocalizationsDelegate

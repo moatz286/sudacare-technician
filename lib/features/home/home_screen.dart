@@ -97,6 +97,11 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(l10n.homeTitle),
         actions: [
           IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: l10n.visitHistoryTitle,
+            onPressed: () => context.push('/history'),
+          ),
+          IconButton(
             icon: const Icon(Icons.person_outline),
             onPressed: () => context.push('/profile'),
           ),

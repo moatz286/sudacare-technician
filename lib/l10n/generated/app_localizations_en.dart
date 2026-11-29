@@ -219,4 +219,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get visitStatusCancelled => 'Cancelled';
+
+  @override
+  String get visitHistoryTitle => 'Visit history';
+
+  @override
+  String get noPastVisits => 'No past visits yet';
+
+  @override
+  String get openInMaps => 'Open in Maps';
+
+  @override
+  String get couldNotOpenMaps => 'Couldn\'t open Maps';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
 }

@@ -76,5 +76,13 @@
   "loading": "جاري التحميل...",
   "genericError": "حدث خطأ ما",
   "cancel": "إلغاء",
-  "ok": "حسنًا"
+  "ok": "حسنًا",
+  "visitStatusCancelled": "ملغاة",
+  "visitHistoryTitle": "سجل الزيارات",
+  "noPastVisits": "لا توجد زيارات سابقة",
+  "openInMaps": "فتح في الخرائط",
+  "couldNotOpenMaps": "تعذّر فتح الخرائط",
+  "languageLabel": "اللغة",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
 }

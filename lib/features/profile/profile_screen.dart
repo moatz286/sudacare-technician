@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/technician_profile_api.dart';
 import '../../core/models/technician_profile.dart';
 import '../../core/providers/auth_provider.dart';
+import '../../core/providers/locale_provider.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -89,6 +90,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           title: Text(l10n.hasPortableScanner),
                           value: profile.hasPortableScanner,
                           onChanged: _toggleEquipment,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Card(
+                        child: ListTile(
+                          title: Text(l10n.languageLabel),
+                          trailing: SegmentedButton<String>(
+                            showSelectedIcon: false,
+                            segments: [
+                              ButtonSegment(value: 'ar', label: Text(l10n.languageArabic)),
+                              ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+                            ],
+                            selected: {ref.watch(localeProvider).languageCode},
+                            onSelectionChanged: (s) => ref.read(localeProvider.notifier).setLocale(Locale(s.first)),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 24),
