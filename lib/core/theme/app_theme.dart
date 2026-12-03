@@ -92,6 +92,16 @@ class AppTheme {
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(22)),
         ),
       ),
+      // Tabs sit on the teal app bar, so they must be light-on-teal.
+      tabBarTheme: TabBarThemeData(
+        labelColor: Colors.white,
+        unselectedLabelColor: Colors.white70,
+        indicatorColor: accent,
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.label,
+        labelStyle: _text.titleSmall!.copyWith(color: Colors.white),
+        unselectedLabelStyle: _text.titleSmall!.copyWith(color: Colors.white70, fontWeight: FontWeight.w500),
+      ),
       cardTheme: CardThemeData(
         elevation: 0,
         color: Colors.white,
