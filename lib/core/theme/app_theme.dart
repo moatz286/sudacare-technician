@@ -36,8 +36,10 @@ class AppTheme {
         onPrimaryContainer: primaryDark,
         secondary: accent,
         onSecondary: ink,
-        secondaryContainer: const Color(0xFFFCEBC4),
-        onSecondaryContainer: const Color(0xFF4A3300),
+        // Tonal buttons draw from the secondary container; keep them teal-tinted
+        // (amber stays reserved for the accent: FAB, badges, highlights).
+        secondaryContainer: const Color(0xFFD3EBE9),
+        onSecondaryContainer: primaryDark,
         surface: Colors.white,
         onSurface: ink,
         onSurfaceVariant: mutedInk,
@@ -131,7 +133,6 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: primary,
           minimumSize: const Size.fromHeight(54),
           textStyle: _text.labelLarge,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
