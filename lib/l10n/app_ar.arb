@@ -84,5 +84,11 @@
   "couldNotOpenMaps": "تعذّر فتح الخرائط",
   "languageLabel": "اللغة",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "greetingHello": "مرحباً، {name}",
+  "@greetingHello": {"placeholders": {"name": {"type": "String"}}},
+  "youAreAvailable": "أنت متاح لاستقبال الطلبات",
+  "youAreOffline": "أنت غير متصل",
+  "offersEmptyHint": "تظهر العروض الجديدة هنا فور إرسالها.",
+  "activeEmptyHint": "تظهر الزيارات المقبولة هنا."
 }

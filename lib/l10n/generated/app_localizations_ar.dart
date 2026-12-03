@@ -242,4 +242,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String greetingHello(String name) {
+    return 'مرحباً، $name';
+  }
+
+  @override
+  String get youAreAvailable => 'أنت متاح لاستقبال الطلبات';
+
+  @override
+  String get youAreOffline => 'أنت غير متصل';
+
+  @override
+  String get offersEmptyHint => 'تظهر العروض الجديدة هنا فور إرسالها.';
+
+  @override
+  String get activeEmptyHint => 'تظهر الزيارات المقبولة هنا.';
 }

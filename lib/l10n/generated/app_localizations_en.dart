@@ -243,4 +243,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String greetingHello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get youAreAvailable => 'You\'re available for jobs';
+
+  @override
+  String get youAreOffline => 'You\'re offline';
+
+  @override
+  String get offersEmptyHint =>
+      'New offers appear here the moment they\'re sent.';
+
+  @override
+  String get activeEmptyHint => 'Accepted visits show up here.';
 }

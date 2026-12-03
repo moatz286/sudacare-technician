@@ -84,5 +84,11 @@
   "couldNotOpenMaps": "Couldn't open Maps",
   "languageLabel": "Language",
   "languageArabic": "العربية",
-  "languageEnglish": "English"
+  "languageEnglish": "English",
+  "greetingHello": "Hello, {name}",
+  "@greetingHello": {"placeholders": {"name": {"type": "String"}}},
+  "youAreAvailable": "You're available for jobs",
+  "youAreOffline": "You're offline",
+  "offersEmptyHint": "New offers appear here the moment they're sent.",
+  "activeEmptyHint": "Accepted visits show up here."
 }

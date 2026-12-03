@@ -553,6 +553,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// No description provided for @greetingHello.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً، {name}'**
+  String greetingHello(String name);
+
+  /// No description provided for @youAreAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت متاح لاستقبال الطلبات'**
+  String get youAreAvailable;
+
+  /// No description provided for @youAreOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت غير متصل'**
+  String get youAreOffline;
+
+  /// No description provided for @offersEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر العروض الجديدة هنا فور إرسالها.'**
+  String get offersEmptyHint;
+
+  /// No description provided for @activeEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر الزيارات المقبولة هنا.'**
+  String get activeEmptyHint;
 }
 
 class _AppLocalizationsDelegate
