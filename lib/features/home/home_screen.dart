@@ -5,6 +5,7 @@ import '../../core/api/home_visits_api.dart';
 import '../../core/api/technician_profile_api.dart';
 import '../../core/models/home_visit.dart';
 import '../../core/models/technician_profile.dart';
+import '../../core/services/location_ping_service.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -56,6 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
         _loading = false;
         _error = null;
       });
+      // Dispatch only offers to technicians with a known location, so keep
+      // it fresh while available (not just while EN_ROUTE). Stay running if
+      // a visit is EN_ROUTE — the visit screen manages that case.
+      final p = _profile!;
+      if (p.isActive && p.isAvailable) {
+        LocationPingService.instance.start();
+      } else if (!_activeVisits.any((v) => v.status == 'EN_ROUTE')) {
+        LocationPingService.instance.stop();
+      }
     } catch (_) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
