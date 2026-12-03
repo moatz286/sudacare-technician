@@ -7,6 +7,7 @@ import '../../core/models/home_visit.dart';
 import '../../core/models/technician_profile.dart';
 import '../../core/services/location_ping_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -146,16 +147,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(_error!, style: const TextStyle(color: AppTheme.danger)),
                     ],
                     const SizedBox(height: 22),
-                    _SectionHeader(title: l10n.pendingOffersTitle, count: _offers.length),
+                    SectionHeader(title: l10n.pendingOffersTitle, count: _offers.length),
                     if (_offers.isEmpty)
-                      _EmptyState(icon: Icons.notifications_none, title: l10n.noPendingOffers, hint: l10n.offersEmptyHint)
+                      EmptyState(icon: Icons.notifications_none, title: l10n.noPendingOffers, hint: l10n.offersEmptyHint)
                     else
                       for (final offer in _offers)
                         _OfferCard(offer: offer, onAccept: () => _respond(offer, true), onDecline: () => _respond(offer, false)),
                     const SizedBox(height: 22),
-                    _SectionHeader(title: l10n.activeVisitsTitle, count: _activeVisits.length),
+                    SectionHeader(title: l10n.activeVisitsTitle, count: _activeVisits.length),
                     if (_activeVisits.isEmpty)
-                      _EmptyState(icon: Icons.medical_services_outlined, title: l10n.noActiveVisits, hint: l10n.activeEmptyHint)
+                      EmptyState(icon: Icons.medical_services_outlined, title: l10n.noActiveVisits, hint: l10n.activeEmptyHint)
                     else
                       for (final visit in _activeVisits) _ActiveVisitCard(visit: visit),
                   ],
@@ -256,85 +257,8 @@ class _HeroCard extends StatelessWidget {
   }
 }
 
-class _SectionHeader extends StatelessWidget {
-  final String title;
-  final int count;
-  const _SectionHeader({required this.title, required this.count});
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          if (count > 0) ...[
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
-              decoration: BoxDecoration(color: AppTheme.accent, borderRadius: BorderRadius.circular(999)),
-              child: Text('$count', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: AppTheme.ink)),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
 
-class _EmptyState extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String hint;
-  const _EmptyState({required this.icon, required this.title, required this.hint});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(top: 4),
-      padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 20),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border),
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, shape: BoxShape.circle),
-            child: Icon(icon, color: AppTheme.primary),
-          ),
-          const SizedBox(height: 10),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
-          Text(hint, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  final String text;
-  final Color color;
-  final IconData? icon;
-  const _Pill({required this.text, required this.color, this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(999)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 4)],
-        Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
-      ]),
-    );
-  }
-}
 
 class _ActiveVisitCard extends StatelessWidget {
   final HomeVisitRequest visit;
@@ -369,7 +293,7 @@ class _ActiveVisitCard extends StatelessWidget {
                   children: [
                     Text(_serviceLabel(l10n, visit.serviceType), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                     const SizedBox(height: 6),
-                    _Pill(text: label, color: color),
+                    StatusPill(text: label, color: color),
                   ],
                 ),
               ),
@@ -415,7 +339,7 @@ class _OfferCard extends StatelessWidget {
                 Expanded(
                   child: Text(_serviceLabel(l10n, offer.serviceType), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                 ),
-                _Pill(
+                StatusPill(
                   text: isEmergency ? l10n.urgencyEmergency : l10n.urgencyRoutine,
                   color: isEmergency ? AppTheme.danger : AppTheme.mutedInk,
                   icon: isEmergency ? Icons.bolt : null,
@@ -428,8 +352,8 @@ class _OfferCard extends StatelessWidget {
               runSpacing: 6,
               children: [
                 if (offer.distanceKm != null)
-                  _Pill(text: l10n.distanceKm(offer.distanceKm!.toStringAsFixed(1)), color: AppTheme.info, icon: Icons.near_me_outlined),
-                _Pill(
+                  StatusPill(text: l10n.distanceKm(offer.distanceKm!.toStringAsFixed(1)), color: AppTheme.info, icon: Icons.near_me_outlined),
+                StatusPill(
                   text: l10n.offerExpiresIn(remaining > 0 ? remaining : 0),
                   color: remaining < 60 ? AppTheme.danger : AppTheme.warning,
                   icon: Icons.timer_outlined,

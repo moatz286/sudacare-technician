@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/technician_auth_api.dart';
 import '../../core/providers/auth_provider.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class OtpVerifyScreen extends ConsumerStatefulWidget {
@@ -57,46 +59,36 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.otpTitle)),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.otpSentTo, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _codeController,
-                    keyboardType: TextInputType.number,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 24, letterSpacing: 8),
-                    maxLength: 6,
-                    decoration: const InputDecoration(counterText: ''),
-                    validator: (value) => (value == null || value.trim().length != 6) ? l10n.invalidOtp : null,
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 12),
-                    Text(_error!, style: const TextStyle(color: Colors.red)),
-                  ],
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: _submitting ? null : _submit,
-                    child: _submitting
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text(l10n.verify),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton(onPressed: _resending ? null : _resend, child: Text(l10n.resendCode)),
-                ],
-              ),
+    return AuthScaffold(
+      title: l10n.otpTitle,
+      subtitle: l10n.otpSentTo,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: StatusPill(text: widget.phone, color: AppTheme.primary, icon: Icons.phone_iphone),
             ),
-          ),
+            const SizedBox(height: 20),
+            TextFormField(
+              controller: _codeController,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 28, letterSpacing: 12, fontWeight: FontWeight.w800),
+              maxLength: 6,
+              decoration: const InputDecoration(counterText: '', contentPadding: EdgeInsets.symmetric(vertical: 20)),
+              validator: (value) => (value == null || value.trim().length != 6) ? l10n.invalidOtp : null,
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: AppTheme.danger)),
+            ],
+            const SizedBox(height: 24),
+            BusyButton(busy: _submitting, onPressed: _submit, label: l10n.verify),
+            const SizedBox(height: 12),
+            TextButton(onPressed: _resending ? null : _resend, child: Text(l10n.resendCode)),
+          ],
         ),
       ),
     );

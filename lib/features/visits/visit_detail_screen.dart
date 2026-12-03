@@ -5,6 +5,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/api/home_visits_api.dart';
 import '../../core/models/home_visit.dart';
 import '../../core/services/location_ping_service.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class VisitDetailScreen extends StatefulWidget {
@@ -146,56 +148,84 @@ class _VisitDetailScreenState extends State<VisitDetailScreen> {
                 : ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                request.serviceType == 'ULTRASOUND' ? l10n.serviceTypeUltrasound : l10n.serviceTypeCatheterPlacement,
-                                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                              ),
-                              if (request.ultrasoundArea != null) Text(request.ultrasoundArea!),
-                              const SizedBox(height: 8),
-                              Text(_statusLabel(l10n, request.status)),
-                            ],
+                      _VisitHero(request: request, statusLabel: _statusLabel(l10n, request.status)),
+                      const SizedBox(height: 12),
+                      if (request.status != 'CANCELLED')
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 16, 8, 12),
+                            child: _StatusStepper(
+                              status: request.status,
+                              labels: [
+                                l10n.visitStatusMatched,
+                                l10n.visitStatusEnRoute,
+                                l10n.visitStatusInProgress,
+                                l10n.visitStatusCompleted,
+                              ],
+                            ),
                           ),
                         ),
-                      ),
                       if (request.address != null) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 4),
                         Card(
-                          child: ListTile(
-                            leading: const Icon(Icons.location_on_outlined),
-                            subtitle: Text(l10n.openInMaps),
-                            title: Text(request.address!),
-                            trailing: const Icon(Icons.directions_outlined),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(18),
                             onTap: () => _openInMaps(request),
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Row(
+                                children: [
+                                  Expanded(child: InfoRow(icon: Icons.location_on_outlined, label: l10n.openInMaps, value: request.address!)),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    width: 44,
+                                    height: 44,
+                                    decoration: const BoxDecoration(color: AppTheme.primary, shape: BoxShape.circle),
+                                    child: const Icon(Icons.directions, color: Colors.white),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ],
                       if (_error != null) ...[
                         const SizedBox(height: 12),
-                        Text(_error!, style: const TextStyle(color: Colors.red)),
+                        Text(_error!, style: const TextStyle(color: AppTheme.danger)),
                       ],
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
                       if (request.status == 'MATCHED')
-                        ElevatedButton(onPressed: _busy ? null : () => _advanceStatus('EN_ROUTE'), child: Text(l10n.startEnRoute)),
+                        ElevatedButton.icon(
+                          onPressed: _busy ? null : () => _advanceStatus('EN_ROUTE'),
+                          icon: const Icon(Icons.navigation_outlined),
+                          label: Text(l10n.startEnRoute),
+                        ),
                       if (request.status == 'EN_ROUTE')
-                        ElevatedButton(onPressed: _busy ? null : () => _advanceStatus('IN_PROGRESS'), child: Text(l10n.startVisit)),
+                        ElevatedButton.icon(
+                          onPressed: _busy ? null : () => _advanceStatus('IN_PROGRESS'),
+                          icon: const Icon(Icons.play_arrow_rounded),
+                          label: Text(l10n.startVisit),
+                        ),
                       if (request.status == 'IN_PROGRESS') ...[
                         OutlinedButton.icon(
                           onPressed: _busy ? null : _uploadResults,
-                          icon: const Icon(Icons.upload_file_outlined),
+                          icon: Icon(request.resultsUploadedAt != null ? Icons.check_circle_outline : Icons.upload_file_outlined),
                           label: Text(request.resultsUploadedAt != null ? l10n.resultsUploaded : l10n.uploadResults),
                         ),
                         const SizedBox(height: 12),
-                        ElevatedButton(onPressed: _busy ? null : () => _advanceStatus('COMPLETED'), child: Text(l10n.completeVisit)),
+                        ElevatedButton.icon(
+                          onPressed: _busy ? null : () => _advanceStatus('COMPLETED'),
+                          icon: const Icon(Icons.task_alt),
+                          label: Text(l10n.completeVisit),
+                        ),
                       ],
                       if (request.status == 'MATCHED' || request.status == 'EN_ROUTE') ...[
                         const SizedBox(height: 12),
-                        OutlinedButton(onPressed: _busy ? null : _cancel, child: Text(l10n.cancelVisit)),
+                        TextButton(
+                          style: TextButton.styleFrom(foregroundColor: AppTheme.danger),
+                          onPressed: _busy ? null : _cancel,
+                          child: Text(l10n.cancelVisit),
+                        ),
                       ],
                     ],
                   ),
@@ -211,4 +241,143 @@ class _VisitDetailScreenState extends State<VisitDetailScreen> {
         'CANCELLED' => l10n.visitStatusCancelled,
         _ => status,
       };
+}
+
+class _VisitHero extends StatelessWidget {
+  final HomeVisitRequest request;
+  final String statusLabel;
+  const _VisitHero({required this.request, required this.statusLabel});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isUltrasound = request.serviceType == 'ULTRASOUND';
+    final emergency = request.urgency == 'EMERGENCY';
+    final (statusColor) = switch (request.status) {
+      'COMPLETED' => AppTheme.success,
+      'CANCELLED' => AppTheme.danger,
+      'IN_PROGRESS' => AppTheme.success,
+      'EN_ROUTE' => AppTheme.warning,
+      _ => AppTheme.info,
+    };
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AppTheme.primary, AppTheme.primaryDark]),
+        boxShadow: [BoxShadow(color: AppTheme.primaryDark.withValues(alpha: 0.22), blurRadius: 16, offset: const Offset(0, 8))],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.16), shape: BoxShape.circle),
+            child: Icon(isUltrasound ? Icons.graphic_eq : Icons.vaccines_outlined, color: Colors.white, size: 28),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isUltrasound ? l10n.serviceTypeUltrasound : l10n.serviceTypeCatheterPlacement,
+                  style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800),
+                ),
+                if (request.ultrasoundArea != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(request.ultrasoundArea!, style: TextStyle(color: Colors.white.withValues(alpha: 0.85))),
+                  ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999)),
+                      child: Text(statusLabel, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: statusColor)),
+                    ),
+                    if (emergency)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(color: AppTheme.danger, borderRadius: BorderRadius.circular(999)),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const Icon(Icons.bolt, size: 14, color: Colors.white),
+                          const SizedBox(width: 2),
+                          Text(l10n.urgencyEmergency, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white)),
+                        ]),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Matched → En route → In progress → Completed, with the reached steps filled.
+class _StatusStepper extends StatelessWidget {
+  final String status;
+  final List<String> labels;
+  const _StatusStepper({required this.status, required this.labels});
+
+  static const _order = ['MATCHED', 'EN_ROUTE', 'IN_PROGRESS', 'COMPLETED'];
+
+  @override
+  Widget build(BuildContext context) {
+    final current = _order.indexOf(status).clamp(0, _order.length - 1);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < _order.length; i++)
+          Expanded(
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: Container(height: 3, color: i == 0 ? Colors.transparent : (i <= current ? AppTheme.primary : AppTheme.border))),
+                    Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: i <= current ? AppTheme.primary : Colors.white,
+                        border: Border.all(color: i <= current ? AppTheme.primary : AppTheme.border, width: 2),
+                      ),
+                      child: i < current || (i == current && status == 'COMPLETED')
+                          ? const Icon(Icons.check, size: 15, color: Colors.white)
+                          : i == current
+                              ? Center(child: Container(width: 8, height: 8, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)))
+                              : null,
+                    ),
+                    Expanded(child: Container(height: 3, color: i == _order.length - 1 ? Colors.transparent : (i < current ? AppTheme.primary : AppTheme.border))),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: Text(
+                    labels[i],
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      height: 1.2,
+                      fontWeight: i == current ? FontWeight.w800 : FontWeight.w500,
+                      color: i <= current ? AppTheme.ink : AppTheme.mutedInk,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }

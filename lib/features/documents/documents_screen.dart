@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/api/technician_documents_api.dart';
 import '../../core/models/technician_document.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class DocumentsScreen extends StatefulWidget {
@@ -109,6 +111,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final approved = requiredDocumentTypes.where((t) => _latestFor(t)?.status == 'APPROVED').length;
+    final total = requiredDocumentTypes.length;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.documentsTitle)),
       body: SafeArea(
@@ -119,17 +123,44 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    Text(l10n.documentsSubtitle, style: TextStyle(color: Colors.grey[600])),
-                    const SizedBox(height: 16),
-                    for (final type in requiredDocumentTypes) _DocumentTile(
-                      label: _typeLabel(l10n, type),
-                      document: _latestFor(type),
-                      uploading: _uploadingType == type,
-                      onUpload: () => _showUploadOptions(type),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(child: Text(l10n.documentsSubtitle, style: Theme.of(context).textTheme.bodyMedium)),
+                                const SizedBox(width: 12),
+                                Text('$approved/$total', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.primary)),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(999),
+                              child: LinearProgressIndicator(
+                                value: total == 0 ? 0 : approved / total,
+                                minHeight: 8,
+                                backgroundColor: AppTheme.border,
+                                color: approved == total ? AppTheme.success : AppTheme.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 8),
+                    for (final type in requiredDocumentTypes)
+                      _DocumentTile(
+                        label: _typeLabel(l10n, type),
+                        document: _latestFor(type),
+                        uploading: _uploadingType == type,
+                        onUpload: () => _showUploadOptions(type),
+                      ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
-                      Text(_error!, style: const TextStyle(color: Colors.red)),
+                      Text(_error!, style: const TextStyle(color: AppTheme.danger)),
                     ],
                   ],
                 ),
@@ -151,32 +182,56 @@ class _DocumentTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final (icon, color, statusLabel) = switch (document?.status) {
-      null => (Icons.upload_file_outlined, Colors.grey, l10n.documentStatusMissing),
-      'PENDING' => (Icons.hourglass_top, Colors.orange, l10n.documentStatusPending),
-      'APPROVED' => (Icons.check_circle_outline, Colors.green, l10n.documentStatusApproved),
-      'REJECTED' => (Icons.cancel_outlined, Colors.red, l10n.documentStatusRejected),
-      _ => (Icons.help_outline, Colors.grey, document!.status),
+      null => (Icons.upload_file_outlined, AppTheme.mutedInk, l10n.documentStatusMissing),
+      'PENDING' => (Icons.hourglass_top, AppTheme.warning, l10n.documentStatusPending),
+      'APPROVED' => (Icons.check_circle_outline, AppTheme.success, l10n.documentStatusApproved),
+      'REJECTED' => (Icons.cancel_outlined, AppTheme.danger, l10n.documentStatusRejected),
+      _ => (Icons.help_outline, AppTheme.mutedInk, document!.status),
     };
     final canUpload = document == null || document!.status == 'REJECTED';
+    final reason = document?.status == 'REJECTED' ? document?.rejectionReason : null;
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: Icon(icon, color: color),
-        title: Text(label),
-        subtitle: Column(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(statusLabel, style: TextStyle(color: color)),
-            if (document?.status == 'REJECTED' && document?.rejectionReason != null)
-              Text(document!.rejectionReason!, style: const TextStyle(fontSize: 12)),
+            Row(
+              children: [
+                CircleAvatar(radius: 22, backgroundColor: color.withValues(alpha: 0.12), child: Icon(icon, color: color)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                      const SizedBox(height: 5),
+                      StatusPill(text: statusLabel, color: color),
+                    ],
+                  ),
+                ),
+                if (canUpload)
+                  uploading
+                      ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4))
+                      : FilledButton.tonal(
+                          style: FilledButton.styleFrom(minimumSize: const Size(0, 40), padding: const EdgeInsets.symmetric(horizontal: 14)),
+                          onPressed: onUpload,
+                          child: Text(l10n.uploadDocument),
+                        ),
+              ],
+            ),
+            if (reason != null) ...[
+              const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: AppTheme.danger.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+                child: Text(reason, style: const TextStyle(fontSize: 12.5, color: AppTheme.danger)),
+              ),
+            ],
           ],
         ),
-        trailing: canUpload
-            ? uploading
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : TextButton(onPressed: onUpload, child: Text(l10n.uploadDocument))
-            : null,
       ),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api/technician_auth_api.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class LoginPhoneScreen extends StatefulWidget {
@@ -46,44 +48,29 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.loginTitle)),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l10n.loginSubtitle, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _phoneController,
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(labelText: l10n.phoneHint),
-                    validator: (value) =>
-                        (value == null || value.trim().length < 6) ? l10n.invalidPhone : null,
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 12),
-                    Text(_error!, style: const TextStyle(color: Colors.red)),
-                  ],
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: _submitting ? null : _submit,
-                    child: _submitting
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text(l10n.sendCode),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton(onPressed: () => context.push('/signup'), child: Text(l10n.needAccount)),
-                ],
-              ),
+    return AuthScaffold(
+      title: l10n.loginTitle,
+      subtitle: l10n.loginSubtitle,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              controller: _phoneController,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(labelText: l10n.phoneHint, prefixIcon: const Icon(Icons.phone_outlined)),
+              validator: (value) => (value == null || value.trim().length < 6) ? l10n.invalidPhone : null,
             ),
-          ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, style: const TextStyle(color: AppTheme.danger)),
+            ],
+            const SizedBox(height: 24),
+            BusyButton(busy: _submitting, onPressed: _submit, label: l10n.sendCode),
+            const SizedBox(height: 12),
+            TextButton(onPressed: () => context.push('/signup'), child: Text(l10n.needAccount)),
+          ],
         ),
       ),
     );

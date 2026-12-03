@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api/technician_auth_api.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -65,67 +67,58 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.signupTitle)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l10n.signupSubtitle, style: TextStyle(color: Colors.grey[600])),
-                const SizedBox(height: 24),
-                TextFormField(
-                  controller: _fullNameController,
-                  decoration: InputDecoration(labelText: l10n.fullName),
-                  validator: (v) => (v == null || v.trim().length < 2) ? l10n.genericError : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _phoneController,
-                  keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(labelText: l10n.phoneHint),
-                  validator: (v) => (v == null || v.trim().length < 6) ? l10n.invalidPhone : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(labelText: l10n.emailHint),
-                  validator: (v) => (v == null || !v.contains('@')) ? l10n.genericError : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _licenseController,
-                  decoration: InputDecoration(labelText: l10n.licenseNumber),
-                  validator: (v) => (v == null || v.trim().length < 2) ? l10n.genericError : null,
-                ),
-                const SizedBox(height: 8),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: _hasPortableScanner,
-                  onChanged: (v) => setState(() => _hasPortableScanner = v ?? false),
-                  title: Text(l10n.hasPortableScanner),
-                ),
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(_error!, style: const TextStyle(color: Colors.red)),
-                ],
-                const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: _submitting ? null : _submit,
-                  child: _submitting
-                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                      : Text(l10n.signupSubmit),
-                ),
-                const SizedBox(height: 12),
-                TextButton(onPressed: () => context.push('/login'), child: Text(l10n.alreadyHaveAccount)),
-              ],
+    return AuthScaffold(
+      title: l10n.signupTitle,
+      subtitle: l10n.signupSubtitle,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              controller: _fullNameController,
+              decoration: InputDecoration(labelText: l10n.fullName, prefixIcon: const Icon(Icons.person_outline)),
+              validator: (v) => (v == null || v.trim().length < 2) ? l10n.genericError : null,
             ),
-          ),
+            const SizedBox(height: 14),
+            TextFormField(
+              controller: _phoneController,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(labelText: l10n.phoneHint, prefixIcon: const Icon(Icons.phone_outlined)),
+              validator: (v) => (v == null || v.trim().length < 6) ? l10n.invalidPhone : null,
+            ),
+            const SizedBox(height: 14),
+            TextFormField(
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(labelText: l10n.emailHint, prefixIcon: const Icon(Icons.alternate_email)),
+              validator: (v) => (v == null || !v.contains('@')) ? l10n.genericError : null,
+            ),
+            const SizedBox(height: 14),
+            TextFormField(
+              controller: _licenseController,
+              decoration: InputDecoration(labelText: l10n.licenseNumber, prefixIcon: const Icon(Icons.badge_outlined)),
+              validator: (v) => (v == null || v.trim().length < 2) ? l10n.genericError : null,
+            ),
+            const SizedBox(height: 14),
+            Card(
+              margin: EdgeInsets.zero,
+              child: SwitchListTile(
+                secondary: const Icon(Icons.monitor_heart_outlined),
+                value: _hasPortableScanner,
+                onChanged: (v) => setState(() => _hasPortableScanner = v),
+                title: Text(l10n.hasPortableScanner),
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(_error!, style: const TextStyle(color: AppTheme.danger)),
+            ],
+            const SizedBox(height: 24),
+            BusyButton(busy: _submitting, onPressed: _submit, label: l10n.signupSubmit),
+            const SizedBox(height: 12),
+            TextButton(onPressed: () => context.push('/login'), child: Text(l10n.alreadyHaveAccount)),
+          ],
         ),
       ),
     );
