@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyBdpnDyujYaF2KxmY2ZB5YbzLX7K9WPH48</string>
+	<string>AIzaSyA-Pqs-QZ7OnQedi6jCBfEqI_BmgAk7o2E</string>
 	<key>GCM_SENDER_ID</key>
-	<string>287157809879</string>
+	<string>157257014255</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>io.sudacare.technician</string>
 	<key>PROJECT_ID</key>
-	<string>sudarad-6cc9f</string>
+	<string>sudarad</string>
 	<key>STORAGE_BUCKET</key>
-	<string>sudarad-6cc9f.firebasestorage.app</string>
+	<string>sudarad.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:287157809879:ios:205e15a870917672adb692</string>
+	<string>1:157257014255:ios:cc7a74fa3fe80a58f5b41a</string>
 </dict>
 </plist>
