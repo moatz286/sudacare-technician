@@ -19,10 +19,15 @@
   "needAccount": "Don't have an account? Sign up",
 
   "otpTitle": "Enter verification code",
-  "otpSentTo": "A 6-digit code was sent to your email",
+  "otpSentTo": "If this number is registered, a 6-digit code was sent to the email on the account.",
   "verify": "Verify",
   "resendCode": "Resend code",
   "invalidOtp": "Invalid or expired code",
+  "notRegisteredSignup": "Not registered? Sign up",
+  "changeNumber": "Change number",
+  "otpCheckNumberHint": "Still not working? Check the number you entered, or sign up if you have no account.",
+  "tooManyAttempts": "Too many attempts. Please try again later.",
+  "networkError": "Can't reach the server. Check your connection and try again.",
 
   "documentsTitle": "Verification Documents",
   "documentsSubtitle": "All three documents must be approved before you become active and eligible for jobs.",

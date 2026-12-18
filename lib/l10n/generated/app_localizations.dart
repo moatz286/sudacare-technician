@@ -197,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @otpSentTo.
   ///
   /// In ar, this message translates to:
-  /// **'تم إرسال رمز مكوّن من 6 أرقام إلى بريدك الإلكتروني'**
+  /// **'إذا كان هذا الرقم مسجلًا، فقد أُرسل رمز مكوّن من 6 أرقام إلى البريد الإلكتروني للحساب.'**
   String get otpSentTo;
 
   /// No description provided for @verify.
@@ -217,6 +217,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رمز غير صحيح أو منتهي الصلاحية'**
   String get invalidOtp;
+
+  /// No description provided for @notRegisteredSignup.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مسجل؟ سجّل الآن'**
+  String get notRegisteredSignup;
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الرقم'**
+  String get changeNumber;
+
+  /// No description provided for @otpCheckNumberHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زال لا يعمل؟ تحقق من الرقم الذي أدخلته، أو سجّل إن لم يكن لديك حساب.'**
+  String get otpCheckNumberHint;
+
+  /// No description provided for @tooManyAttempts.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. الرجاء المحاولة لاحقًا.'**
+  String get tooManyAttempts;
+
+  /// No description provided for @networkError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.'**
+  String get networkError;
 
   /// No description provided for @documentsTitle.
   ///

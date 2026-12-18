@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api/technician_auth_api.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/auth_errors.dart';
+import '../../core/utils/phone.dart';
 import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -32,14 +34,14 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
       _submitting = true;
       _error = null;
     });
-    final phone = _phoneController.text.trim();
+    final phone = normalizePhone(_phoneController.text)!;
     try {
       await _authApi.requestOtp(phone);
       if (!mounted) return;
       context.push('/otp', extra: phone);
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
-      setState(() => _error = l10n.genericError);
+      setState(() => _error = authErrorMessage(e, l10n));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -60,7 +62,7 @@ class _LoginPhoneScreenState extends State<LoginPhoneScreen> {
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(labelText: l10n.phoneHint, prefixIcon: const Icon(Icons.phone_outlined)),
-              validator: (value) => (value == null || value.trim().length < 6) ? l10n.invalidPhone : null,
+              validator: (value) => (value == null || normalizePhone(value) == null) ? l10n.invalidPhone : null,
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),

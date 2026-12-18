@@ -59,7 +59,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpTitle => 'Enter verification code';
 
   @override
-  String get otpSentTo => 'A 6-digit code was sent to your email';
+  String get otpSentTo =>
+      'If this number is registered, a 6-digit code was sent to the email on the account.';
 
   @override
   String get verify => 'Verify';
@@ -69,6 +70,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidOtp => 'Invalid or expired code';
+
+  @override
+  String get notRegisteredSignup => 'Not registered? Sign up';
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get otpCheckNumberHint =>
+      'Still not working? Check the number you entered, or sign up if you have no account.';
+
+  @override
+  String get tooManyAttempts => 'Too many attempts. Please try again later.';
+
+  @override
+  String get networkError =>
+      'Can\'t reach the server. Check your connection and try again.';
 
   @override
   String get documentsTitle => 'Verification Documents';

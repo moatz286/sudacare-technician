@@ -32,7 +32,7 @@ class HomeVisitsApi {
   }
 
   Future<void> cancel(String id, {String? reason}) async {
-    await _dio.post('/home-visits/$id/cancel', data: {if (reason != null) 'reason': reason});
+    await _dio.post('/home-visits/$id/cancel', data: {'reason': ?reason});
   }
 
   /// Only ever offers a gallery/file picker in the UI, never a camera

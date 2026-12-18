@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api/technician_auth_api.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/auth_errors.dart';
+import '../../core/utils/phone.dart';
 import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -39,7 +41,7 @@ class _SignupScreenState extends State<SignupScreen> {
       _submitting = true;
       _error = null;
     });
-    final phone = _phoneController.text.trim();
+    final phone = normalizePhone(_phoneController.text)!;
     try {
       await _authApi.signup(
         fullName: _fullNameController.text.trim(),
@@ -56,9 +58,9 @@ class _SignupScreenState extends State<SignupScreen> {
     } on TechnicianAlreadyRegisteredException {
       if (!mounted) return;
       context.push('/login');
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
-      setState(() => _error = l10n.genericError);
+      setState(() => _error = authErrorMessage(e, l10n));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -85,7 +87,7 @@ class _SignupScreenState extends State<SignupScreen> {
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(labelText: l10n.phoneHint, prefixIcon: const Icon(Icons.phone_outlined)),
-              validator: (v) => (v == null || v.trim().length < 6) ? l10n.invalidPhone : null,
+              validator: (v) => (v == null || normalizePhone(v) == null) ? l10n.invalidPhone : null,
             ),
             const SizedBox(height: 14),
             TextFormField(

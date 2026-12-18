@@ -58,7 +58,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get otpTitle => 'أدخل رمز التحقق';
 
   @override
-  String get otpSentTo => 'تم إرسال رمز مكوّن من 6 أرقام إلى بريدك الإلكتروني';
+  String get otpSentTo =>
+      'إذا كان هذا الرقم مسجلًا، فقد أُرسل رمز مكوّن من 6 أرقام إلى البريد الإلكتروني للحساب.';
 
   @override
   String get verify => 'تحقق';
@@ -68,6 +69,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidOtp => 'رمز غير صحيح أو منتهي الصلاحية';
+
+  @override
+  String get notRegisteredSignup => 'غير مسجل؟ سجّل الآن';
+
+  @override
+  String get changeNumber => 'تغيير الرقم';
+
+  @override
+  String get otpCheckNumberHint =>
+      'ما زال لا يعمل؟ تحقق من الرقم الذي أدخلته، أو سجّل إن لم يكن لديك حساب.';
+
+  @override
+  String get tooManyAttempts => 'محاولات كثيرة. الرجاء المحاولة لاحقًا.';
+
+  @override
+  String get networkError =>
+      'تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
   String get documentsTitle => 'مستندات التحقق';

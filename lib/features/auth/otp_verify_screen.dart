@@ -1,8 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/api/technician_auth_api.dart';
 import '../../core/providers/auth_provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/auth_errors.dart';
 import '../../core/widgets/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -20,6 +23,7 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
   final _authApi = TechnicianAuthApi();
   bool _submitting = false;
   bool _resending = false;
+  int _failures = 0;
   String? _error;
 
   @override
@@ -37,9 +41,14 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
     });
     try {
       await ref.read(authProvider.notifier).verifyOtp(widget.phone, _codeController.text.trim());
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
-      setState(() => _error = l10n.invalidOtp);
+      // A wrong code and an unregistered number look identical to the server
+      // (by design), so a repeat failure points at the number / signup.
+      _failures++;
+      // 400 = wrong/expired code (or unknown number); 429 = lockout; no response = offline.
+      final isCodeError = e is! DioException || e.response?.statusCode == 400;
+      setState(() => _error = isCodeError ? l10n.invalidOtp : authErrorMessage(e, l10n));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -84,10 +93,16 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
               const SizedBox(height: 12),
               Text(_error!, textAlign: TextAlign.center, style: const TextStyle(color: AppTheme.danger)),
             ],
+            if (_failures >= 2) ...[
+              const SizedBox(height: 8),
+              Text(l10n.otpCheckNumberHint, textAlign: TextAlign.center, style: TextStyle(color: AppTheme.mutedInk)),
+            ],
             const SizedBox(height: 24),
             BusyButton(busy: _submitting, onPressed: _submit, label: l10n.verify),
             const SizedBox(height: 12),
             TextButton(onPressed: _resending ? null : _resend, child: Text(l10n.resendCode)),
+            TextButton(onPressed: () => context.pop(), child: Text(l10n.changeNumber)),
+            TextButton(onPressed: () => context.go('/signup'), child: Text(l10n.notRegisteredSignup)),
           ],
         ),
       ),
