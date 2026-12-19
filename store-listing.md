@@ -91,8 +91,8 @@ This app is for technicians registered with the SudaCare platform. The app does 
 
 ```
 Login is by phone number + one-time code, and new accounts must be approved by an admin before they can receive jobs.
-Demo account (pre-activated): phone 0905924389 (the app normalises it to 249905924389). The one-time code is emailed to the account email, so enter the code we supply in the notes: <FILL IN CODE, or a fixed test OTP>.
-Backend: staging/production patient-registry (see build). To see a job offer, an admin dispatches a test visit to this technician — contact <FILL IN>.
+Demo account (pre-activated): phone 0905924389 (the app normalises it to 249905924389). Login code: <PASTE THE FIXED CODE HERE in the store console only — it lives in /home/mutaz/demo-accounts/sudacare-technician.txt and the TECHNICIAN_DEMO_OTP secret; never commit it>.
+Backend: staging patient-registry (the demo login only works on staging). To see a job offer, an admin dispatches a test visit to this technician — contact <FILL IN>.
 Location is only requested while the technician is en route to a visit. Camera/photos are used only to upload verification documents and scan result files.
 ```
 
